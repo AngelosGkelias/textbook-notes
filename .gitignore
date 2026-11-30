@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+.typst-build-*/
+.DS_Store

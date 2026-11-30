@@ -1,0 +1,4 @@
+interface:
+  display_name: "Textbook Notes"
+  short_description: "Self-contained, lecture-replacement university notes with Typst"
+  default_prompt: "Use $textbook-notes to turn these materials into self-contained, lecture-replacement university textbook notes."
