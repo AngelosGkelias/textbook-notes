@@ -20,11 +20,12 @@ textbook-notes/
 ├── agents/
 │   └── openai.yaml              # Skill UI metadata and default prompt
 ├── references/
-│   ├── teaching-analysis.md     # Teaching specification and page dispositions
+│   ├── teaching-analysis.md     # Chapter plan, page status, and check questions
 │   ├── authoring.md             # Explanations, notation, attribution, corrections
+│   ├── exemplar.md              # Side-by-side thin prose vs. full explanation
 │   ├── visuals-and-build.md     # Figure selection/tools, PDF helpers, Typst build
-│   ├── review.md                # Coverage, visual audit, teachability scale, math checks
-│   └── execution.md             # Hash-based resumption, effort allocation, delegation
+│   ├── review.md                # Coverage, thin-text checks, depth scale, math checks
+│   └── execution.md             # Hash-based resumption, effort, and delegation
 ├── assets/typst-starter/
 │   ├── theme.typ                # Editorial monograph Typst theme & callout primitives
 │   ├── main.typ                 # Replaceable demonstration chapter

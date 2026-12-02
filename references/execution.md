@@ -1,23 +1,23 @@
-# Resumption, effort allocation, and delegation
+# Resuming work, effort, and delegation
 
-## Reuse accepted work
+## Reuse checked work on resume
 
-Persist the source inventory, teaching specification, accepted sections, asset provenance, and check results (in one compact `notes-log.md` for a single short chapter, or separate records for a multi-chapter book). Link acceptance to the relevant source ranges, prerequisites, output files, and figure inputs. Reuse helper-generated records rather than duplicating them in prose reports.
+Save the source inventory, chapter plan, checked sections, figure provenance, and review log (inside `notes-log.md` for a short chapter, or as separate project files for a full book). Tie each `checked` status to its source pages, prerequisites, output file, and figure inputs. Reuse script-generated JSON files instead of copying them into prose reports.
 
-On resume:
-1. **Compare hashes first.** Invalidate changed concepts and any downstream dependents; preserve unaffected sections and checks byte-for-byte.
-2. **Verify visual-inspection evidence.** Equal extracted text does not establish unchanged diagrams or annotations. Reuse visual-inspection status only with matching page/render evidence tied to the current hash; inspect changed or unproven pages directly.
-3. **Keep stages distinct.** Never conflate overview surveying, detailed page inspection, and teaching acceptance. Re-check prerequisite bridges if audience assumptions changed.
+When resuming an existing project:
+1. **Compare hashes first.** Run `source_assets.py diff` (or compare SHA-256 hashes). Mark changed concepts and any dependent sections stale; keep unaffected checked files byte-for-byte identical.
+2. **Verify visual inspection evidence.** Identical extracted text does not prove diagrams or annotations are unchanged. Reuse a page's visual-inspection status only when it matches the current file hash; inspect changed or unproven pages directly.
+3. **Keep stages separate.** Never confuse an overview scan, detailed page inspection, and a `checked` teaching review. Re-check background explanations if the target audience changed.
 
-## Allocate effort sensibly
+## Spend effort where it helps learning
 
-Use bundled scripts for deterministic mechanics and the configured model for pedagogical and technical reasoning. Save effort by reusing verified material, automating repetitive checks, and keeping source reads local to the active chapter—not by cutting explanation depth or skipping transfer probes.
+Use bundled scripts for deterministic mechanics and the model for teaching and technical reasoning. Save work by reusing verified sections, automating mechanical checks, and reading only the active chapter's source pages—never by compressing explanations or skipping what-if questions.
 
-Where model or effort selection is available and authorized, match settings to the difficulty of the task and escalate bounded hard problems when reconstruction, interpretation, or verification fails. Model names, account access, and valid settings come strictly from the runtime. If a resource or session limit interrupts progress, save completed work and record the exact remaining scope. Record settings or usage only when exposed and relevant; leave unavailable telemetry unknown.
+Where model or effort controls are available and authorized, match them to how hard the topic is, and escalate bounded hard problems when a derivation, figure interpretation, or check fails. Valid model names and settings come strictly from the runtime. If a session or resource limit stops you mid-project, save finished work and record the exact remaining pages and concepts. Log runtime settings or usage only when actually visible; leave hidden telemetry unknown.
 
-## Delegate only when authorized and useful
+## Delegate only when authorized and worth the overhead
 
-Parallelism must justify repeated context and coordination cost; a large source alone is insufficient. When delegation is authorized and clearly helpful:
+Parallel workers must save more work than their extra context and coordination cost; a large PDF alone is not enough reason. When delegation is authorized and clearly helpful:
 
-- **For authoring:** Partition along conceptual dependencies. Give each worker bounded raw source scope, audience assumptions, relevant specification/prerequisites/notation, the skill path, and owned section/asset/record paths. For Typst, include `theme.typ` exports, heading conventions, and an isolated build command. The lead owns shared files and integration; workers return actual artifacts, acceptance/check evidence, and unresolved issues.
-- **For review:** Provide raw source pages, teaching specification, draft chapter, and rendered figures without steering toward a verdict. Request concrete source/output evidence, missing reasoning a first-time learner would have to supply, and local repairs. On large documents, batch bounded page ranges into clean independent contexts to keep visual and pedagogical checks sharp.
+- **Writing workers:** Split along conceptual dependencies. Give each worker its bounded source pages, target audience, relevant plan rows, prerequisites, notation, skill path, and owned output paths. For Typst, include `theme.typ` exports, heading rules, and an isolated build command. The lead owns shared files and final integration; workers return actual files, check proof, and open issues.
+- **Review workers:** Hand over raw source pages, chapter plan, draft chapter, and rendered figures without hinting at a verdict. Ask for concrete source/note locations, any leap a first-time learner would have to supply, and local fixes. On large books, batch bounded page ranges into clean independent passes so visual and pedagogical checks stay sharp.

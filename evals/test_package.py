@@ -219,12 +219,18 @@ class PDFHelperTests(unittest.TestCase):
         report=json.loads(res.stdout)
         self.assertTrue(report['passed_mechanical_checks'])
         self.assertEqual(report['referenced_assets_verified'],1)
-        (proj/'main.typ').write_text('#teaching-figure("missing.png", [Bad])\nEquation @eq:a\n',encoding='utf-8')
+        self.assertEqual(len(report['file_stats']),1)
+        self.assertEqual(report['file_stats'][0]['figure_references'],1)
+        (proj/'main.typ').write_text(
+            '#teaching-figure("missing.png", [Bad])\nEquation @eq:a\nSee slides for details; it follows that x = 1.\n',
+            encoding='utf-8')
         res=self.run_script(SKILL/'scripts/audit_project.py',proj,ok=False)
         report=json.loads(res.stdout)
         self.assertFalse(report['passed_mechanical_checks'])
         self.assertTrue(any('missing.png' in e for e in report['errors']))
         self.assertTrue(any('Equation @eq:a' in w for w in report['warnings']))
+        self.assertTrue(any('See slides' in w for w in report['warnings']))
+        self.assertTrue(any('it follows that' in w for w in report['warnings']))
 
 
 if __name__=='__main__':

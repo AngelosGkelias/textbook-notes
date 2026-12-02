@@ -1,49 +1,61 @@
-# Teaching and technical review
+# Review: coverage, visuals, accuracy, and understanding
 
-Compare the raw source, teaching specification, and actual chapter and figures. Record evidence in the existing section or project log (for example, a compact findings table with concept/source, output anchor, failed criterion or check, local repair, and closure evidence). Keep source-coverage, technical-accuracy, and teachability outcomes distinct even when one pass checks all three.
+Check the raw source, chapter plan, and actual written notes side by side. Record findings in the project or section log (e.g., a small table: `concept & source`, `note location`, `what failed`, `fix`, `proof it's fixed`). Keep four questions separate even when you check them in one pass: **source coverage**, **visual completeness**, **can a first-timer learn it from this alone?**, and **technical accuracy**.
 
-## Source-to-output and visual audit
+## 1. Check source coverage and visuals
 
-Account for the complete assigned source scope, including graphical annotations, tables, and late or appendix material. Challenge the specification itself: consolidation, omitted visuals, and prior accepted status can conceal a missed objective. When a relationship is marked redundant, inspect the claimed alternative destination to verify the relationship actually survives there. Section reviews can collectively supply the full audit without rereading the entire book at integration.
+Account for every page in the assigned source scope, including figure labels, tables, and appendix or late slides. Challenge your own chapter plan: merging slides, skipping a figure, or marking an item `checked` earlier can hide a missed idea. Whenever a slide is marked `merged into §Y`, open `§Y` and verify every distinct relationship from that slide actually survives there. Reviewing each chapter thoroughly avoids having to re-read the whole book at the end.
 
-Perform a **page-by-page visual check** across the assigned source and draft:
-- **Never substitute prose for an essential figure.** Describing a source figure in text instead of including it (or a faithful clearer replacement) does not satisfy a visual requirement.
-- **Upgrade text-heavy explanations where a visual teaches better.** If a section struggles to describe a process, geometry, architecture, state transition, or comparison purely in prose, add an appropriate diagram or plot paired with concise explanatory text.
-- **Keep review context focused on large sources.** When auditing long decks or books and delegation is authorized, batch bounded page ranges into clean independent review passes rather than accumulating stale context across dozens of pages.
+Check visuals page by page across the source and your draft:
+- **Never describe an omitted source figure instead of including it.** If a source graph or diagram is essential, include a clean crop or a faithful clearer redraw.
+- **Add a figure when prose struggles.** If a section uses a wall of text to describe a process, geometry, architecture, state transition, or multi-curve comparison, add a clear diagram or plot paired with explanatory prose.
+- **Keep large visual audits sharp.** On long slide decks or books where delegation is authorized, audit bounded page ranges in clean independent review passes so context stays focused.
 
-## Test teachability
+## 2. Check for thin text
 
-Read as a first-time learner who has only the declared audience prerequisites. Attempt the specification's understanding actions using only the chapter. Cite the explanation, intermediate steps, worked application, or interpreted figure that enables each answer—any subject knowledge or leap you have to supply mentally exposes a teaching gap.
+A section fails if any of these appear without a clear reason:
+- An equation appears with no explanation of what it *means* or when it applies.
+- A derivation skips a real step with "clearly", "it follows that", or "it can be shown".
+- Connected reasoning is written as slide-style bullet lists instead of prose.
+- A figure gets no real interpretation (axes, units, regions, key points, and takeaway).
+- A worked example stops at a number with no interpretation or sanity check.
+- A section is only a definition plus a formula—no motivation, no limits, no what-if.
+- Text hands off the explanation ("see slides", "as discussed in lecture", "similar to above").
+- A core concept has neither a worked example nor a what-if question.
 
-Use this diagnostic scale to judge the highest depth supported by the chapter for each substantive concept or coherent group:
+## 3. Test whether a first-timer can learn it alone
 
-| Level | What the student can learn to do |
+Pretend you are a student who knows only the stated prerequisites. Try to answer each **check question** using only the chapter. For every answer, point to the exact paragraph, derivation step, worked example, or figure that made it possible. If you had to supply any fact or leap from your own head, the chapter has a gap—fix it.
+
+Use this scale to diagnose the depth achieved for each course concept:
+
+| Level | What the student can do from the chapter alone |
 |---|---|
 | 1 · Statement | Locate the fact, rule, or equation. |
-| 2 · Meaning | Explain what the statement means and recognize where it applies. |
-| 3 · Reasoning | Reconstruct the causal mechanism, derivation, or procedure under its stated conditions. |
-| 4 · Application | Connect intuition to reasoning in an interpreted application, including method choice and assumptions. |
-| 5 · Transfer | Reason through an unfamiliar case, changed assumption, boundary, or trade-off and justify the result. |
+| 2 · Meaning | Explain what it means and recognize when it applies. |
+| 3 · Reasoning | Reconstruct the mechanism, derivation, or procedure under its stated conditions. |
+| 4 · Application | Connect intuition to reasoning in a worked application, including choosing the method and checking assumptions. |
+| 5 · Transfer | Solve a new **what-if question** (changed condition, reversed question, boundary case, or trade-off) and justify the answer. |
 
-Aim for **levels 4–5** on substantive material, with **level 5** for central ideas students must generalize. (Simple supporting definitions only need clear meaning and role at their point of use.)
+Aim for **levels 4–5** on course concepts, with **level 5** on core ideas students must generalize. (Minor supporting definitions only need clear meaning and role where first used.)
 
-Challenge acceptance even when coverage is complete, derivations are valid, and worked examples compute the right number. Add a transfer probe that changes a meaningful condition, reverses the question, or requires choosing between plausible methods. Look for missing causal links, hidden prerequisites, unexplained choices in derivations, figures the student cannot interpret, or examples that teach mechanical substitution without interpretation. Report the concrete failed action or missing inference—never vague feedback like “needs more depth.” Preserve representative evidence when a section passes.
+Do not stop checking just because every topic is present and the math is right. Invent a fresh **what-if question**—change an assumption, double a parameter, reverse inputs and outputs, or force a choice between two methods—and check whether the chapter actually equips the student to reason it out. Report the exact failed question or missing link (e.g., "student cannot explain why $f_c$ halves when $R$ doubles"), never vague notes like "needs more depth." Record brief proof when a section passes.
 
-## Verify consequential results
+## 4. Verify every result the student will rely on
 
-Verify important derivations, every worked example and technical figure, source corrections, and consequential supplemental claims. Group repeated routine identities. State whether a claim is exact under stated assumptions, approximate, empirical, or illustrative, and make those conditions visible where the student uses the result.
+Check key derivations, every worked example, every technical figure, every source correction, and any major researched addition. Group repeated routine algebra. State whether each result is exact under stated assumptions, approximate, empirical, or illustrative—right where the student uses it.
 
-- Reconstruct critical steps from governing definitions and equations, noting every intermediate substitution and approximation.
-- Check domains, signs, units, normalization, initial/boundary conditions, and operating regions. Recompute nontrivial numerical results independently, including displayed intermediate values.
-- Test limits, invariants, counterexamples, and physical or logical plausibility; substitute solutions back into governing relations where helpful.
-- Cross-check prose, equations, figures, and results for agreement. A correct calculation built on the wrong topology, sign convention, or figure is still wrong.
+- Re-derive critical steps from governing definitions, tracking every substitution and approximation.
+- Check domains, signs, units, normalization, initial/boundary conditions, and operating regions. Recompute nontrivial numbers independently, including intermediate values.
+- Test limits, invariants, counterexamples, and physical or logical sanity; plug solutions back into the original equation when helpful.
+- Cross-check prose, equations, figures, and numerical answers against each other. Correct arithmetic on the wrong topology, sign convention, or diagram is still wrong.
 
-Choose subject-specific evidence rather than a generic checklist: truth tables for finite logic, node/terminal traces for circuits, interleavings for concurrency, loop invariants for algorithms, or normalization/conditioning checks for probability. For plots, verify data/model, axes, units, parameters, and representative points; for diagrams, verify connections, directions, state/event order, and labels. Graphic polish is separate from semantic correctness.
+Pick verification evidence that fits the subject: truth tables for finite logic, terminal traces for circuits, thread interleavings for concurrency, loop invariants for algorithms, or normalization checks for probability. For plots, verify data/model, axes, units, parameters, and marked points; for diagrams, verify connections, directions, order, and labels. Pretty formatting never proves technical correctness.
 
-Retain nontrivial derivations, scripts, traces, or reference passages as evidence. Use symbolic tools or simulation only when they add confidence and their assumptions match the problem; plugging numbers into the writer's final formula does not verify its derivation. For source corrections and researched additions, follow [authoring.md](authoring.md).
+Keep nontrivial derivations, check scripts, or reference citations as proof. Plugging numbers into the writer's final formula does not verify how that formula was derived. For source corrections and researched additions, follow [authoring.md](authoring.md).
 
-## Independence and repair
+## 5. Independent review and repair
 
-When authorized and available, use a bounded independent reviewer for difficult teaching judgments, consequential corrections, complex derivations, visual page audits on large sources, or unresolved disagreement. Supply raw evidence and audience assumptions without steering toward a verdict; see [execution.md](execution.md). Otherwise conduct a separate source-first review and an alternate-method check or re-derivation for hard results, disclosing self-review.
+When authorized and available, use a bounded independent reviewer for hard pedagogical calls, source corrections, tricky derivations, large visual audits, or disagreements. Give the reviewer the raw source, chapter plan, draft, and audience background without nudging toward a verdict (see [execution.md](execution.md)). Otherwise run a separate source-first pass yourself and verify hard results by an alternate method, noting that it was a self-review.
 
-Repair the failed criterion and affected dependents, updating the specification if it caused the gap. Re-run the probe on the revised text and recheck affected calculations and rendered pages. Broaden review only when a finding reveals a systemic issue or changed dependency. Leave unsupported results explicitly unresolved rather than marking an unfinished check as passed.
+Fix every failed check and any dependent section it affects, updating the chapter plan if the plan caused the gap. Re-test the check question on the revised text and re-verify changed math and rendered pages. Expand review only when a bug points to a wider pattern. Leave unverified claims explicitly `unresolved` instead of marking an unfinished check as `checked`.

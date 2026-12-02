@@ -2,7 +2,8 @@
 """Run deterministic mechanical pre-flight checks on a textbook-notes project.
 
 Verifies source inventory hashes, referenced figure paths, crop provenance files,
-common Typst/Markdown reference glitches, and optional compiled PDF text heuristics.
+common Typst/Markdown reference glitches, hand-waving/early-stopping phrases,
+neutral document stats, and optional compiled PDF text heuristics.
 Mechanical checks never establish pedagogical quality, visual fidelity, or math correctness.
 """
 from __future__ import annotations
@@ -17,7 +18,31 @@ TYPST_IMAGE_RE = re.compile(r'(?:image|teaching-figure)\(\s*"([^"]+)"')
 MD_IMAGE_RE = re.compile(r'!\[[^\]]*\]\(([^)\s]+)')
 TYPST_DUP_REF_RE = re.compile(r'\b(Equation|Figure|Table|Section|Chapter)\s+@[a-zA-Z0-9_:-]+')
 LITERAL_DUP_REF_RE = re.compile(r'\b(Equation|Figure|Table|Section|Chapter)\s+\1\b')
+HANDWAVE_RE = re.compile(
+    r'\b(?:'
+    r'see (?:the )?slides|'
+    r'as (?:discussed|shown|covered) in lecture|'
+    r'(?:the rest )?follows? similarly|'
+    r'left as an exercise|'
+    r'it can be shown|'
+    r'it is (?:easy|trivial) to see|'
+    r'it follows that|'
+    r'similar to above'
+    r')\b',
+    re.IGNORECASE,
+)
+FENCED_CODE_RE = re.compile(r'```[\s\S]*?```')
+TYPST_LINE_COMMENT_RE = re.compile(r'(?m)^\s*//.*$')
+TYPST_MATH_SPAN_RE = re.compile(r'\$([^$]+)\$')
+MD_DISPLAY_EQ_RE = re.compile(r'\$\$[\s\S]+?\$\$')
+BULLET_LINE_RE = re.compile(r'(?m)^\s*(?:[-+*]|\d+\.)\s+')
 SKIP_DIRS = {'.git', 'build', 'review', '__pycache__', '.typst-build'}
+
+
+def count_display_equations(text: str, is_typst: bool) -> int:
+    if is_typst:
+        return sum(1 for m in TYPST_MATH_SPAN_RE.finditer(text) if m.group(1)[:1].isspace() and m.group(1)[-1:].isspace())
+    return len(MD_DISPLAY_EQ_RE.findall(text))
 
 
 def sha256_file(path: Path) -> str:
@@ -35,6 +60,13 @@ def iter_doc_files(project: Path):
         if any(part in SKIP_DIRS or part.startswith('.') for part in path.relative_to(project).parts):
             continue
         yield path
+
+
+def strip_code_and_comments(text: str, is_typst: bool) -> str:
+    cleaned = FENCED_CODE_RE.sub('', text)
+    if is_typst:
+        cleaned = TYPST_LINE_COMMENT_RE.sub('', cleaned)
+    return cleaned
 
 
 def resolve_asset(target: str, doc_path: Path, project: Path) -> Path | None:
@@ -62,6 +94,7 @@ def main():
     errors: list[str] = []
     warnings: list[str] = []
     checked_assets: list[str] = []
+    file_stats: list[dict] = []
     doc_files = list(iter_doc_files(project))
 
     # 1. Inventory verification if supplied or present at default location.
@@ -87,12 +120,15 @@ def main():
         for bad in changed_or_missing:
             errors.append(f'Source changed or missing since inventory baseline: {bad}')
 
-    # 2. Referenced assets, crop provenance, and common syntax glitches in .typ / .md.
+    # 2. Referenced assets, crop provenance, syntax glitches, hand-waving checks, and neutral stats.
     for doc in doc_files:
         rel = str(doc.relative_to(project))
+        is_typst = doc.suffix.lower() == '.typ'
         text = doc.read_text(encoding='utf-8', errors='replace')
-        pattern = TYPST_IMAGE_RE if doc.suffix.lower() == '.typ' else MD_IMAGE_RE
-        for target in pattern.findall(text):
+        prose_text = strip_code_and_comments(text, is_typst)
+        pattern = TYPST_IMAGE_RE if is_typst else MD_IMAGE_RE
+        asset_matches = pattern.findall(text)
+        for target in asset_matches:
             resolved = resolve_asset(target, doc, project)
             if resolved is None:
                 continue
@@ -103,15 +139,25 @@ def main():
                 if 'source' in resolved.parts and resolved.suffix.lower() in ('.png', '.pdf'):
                     if not resolved.with_suffix('.json').is_file():
                         warnings.append(f'Source crop lacks sidecar provenance JSON: {resolved.name}')
-        if doc.suffix.lower() == '.typ':
-            for m in TYPST_DUP_REF_RE.finditer(text):
+        if is_typst:
+            for m in TYPST_DUP_REF_RE.finditer(prose_text):
                 warnings.append(f'Possible duplicated reference supplement in {rel}: "{m.group(0)}" (Typst @ref adds supplement automatically)')
-        for m in LITERAL_DUP_REF_RE.finditer(text):
+        for m in LITERAL_DUP_REF_RE.finditer(prose_text):
             warnings.append(f'Duplicated label text in {rel}: "{m.group(0)}"')
+        for m in HANDWAVE_RE.finditer(prose_text):
+            warnings.append(f'Possible skipped explanation or hand-off in {rel}: "{m.group(0)}"')
         if '\ufffd' in text:
             errors.append(f'Unicode replacement character (U+FFFD) found in {rel}')
-        if '??' in text and doc.suffix.lower() == '.typ':
+        if '??' in prose_text and is_typst:
             warnings.append(f'Literal "??" found in {rel} (check for unresolved placeholder)')
+
+        file_stats.append({
+            'file': rel,
+            'words': len(re.findall(r'\b\w+\b', prose_text)),
+            'bullet_lines': len(BULLET_LINE_RE.findall(prose_text)),
+            'display_equations': count_display_equations(prose_text, is_typst),
+            'figure_references': len(asset_matches),
+        })
 
     # 3. Optional compiled PDF heuristic check.
     pdf_summary = None
@@ -142,13 +188,14 @@ def main():
         'project': str(project),
         'documents_scanned': len(doc_files),
         'referenced_assets_verified': len(set(checked_assets)),
+        'file_stats': file_stats,
         'inventory': inventory_summary,
         'pdf': pdf_summary,
         'errors': errors,
         'warnings': warnings,
         'passed_mechanical_checks': not errors,
         'human_or_agent_review': (
-            'pending: mechanical audit verifies paths, hashes, and syntax glitches only; '
+            'pending: mechanical audit checks paths, hashes, reference syntax, and hand-waving phrases only; '
             'it does not establish teachability, visual fidelity, or mathematical correctness'
         ),
     }
